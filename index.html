@@ -390,6 +390,13 @@ html[lang=ar] .unit h3,.sheet [dir=rtl] :is(.answer,h3,legend){letter-spacing:no
 .satHead{display:flex;flex-wrap:wrap;padding:0;background:none}.satHead>div:first-child,.satGroup>div{display:none}.satGroup{flex:1 1 280px;padding:9px 3px 0}.satGroup strong{font-size:1rem}
 .satFilters a{font-size:.8rem;padding:9px 7px;flex:auto}.satFilters{gap:5px;margin:16px 0}
 }
+.satSubject{align-content:center;row-gap:5px}
+.satSubject>span{font-weight:700}
+.satTeacher{display:block;max-width:100%;color:var(--hi);font-size:.89rem;line-height:1.75;font-weight:500}
+.satTeacher bdi{display:inline;white-space:nowrap;margin:0;color:inherit;font:inherit}
+.satAmber .satTeacher{color:#ffedc6}
+@media(max-width:850px){.satSubject{align-content:start}.satTeacher{font-size:.84rem}.satSubject>bdi{margin:0}}
+@media(max-width:370px){.satTeacher bdi{white-space:normal}}
 </style><!-- Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Noto
 Upstream-Contact: https://github.com/googlei18n/noto-fonts/issues
@@ -914,7 +921,7 @@ function winter(){
 }
 paths.film='M2 11L22 3L18 21L11 15L22 3L7 13Z';
 qs.push(...base.freshQuizzes);
-const SATDATA={"rows": [["2027-01-02", [0, 1, 0, 1]], ["2027-01-09", [2, 3, 3, 2]], ["2027-01-16", [4, 5, 5, 4]], ["2027-01-23", [0, 1, 0, 1]], ["2027-01-30", [2, 3, 3, 2]], ["2027-02-06", [4, 5, 5, 4]], ["2027-02-13", [0, 1, 0, 1]], ["2027-02-20", [2, 3, 3, 2]], ["2027-02-27", [4, 5, 5, 4]], ["2027-03-06", [0, 6, 6, 0]]], "subjects": [["تعليمية المادة وطرق التدريس", "Didactics and teaching methods", "Didactique et méthodes d’enseignement"], ["التقويم البيداغوجي", "Pedagogical assessment", "Évaluation pédagogique"], ["التشريع المدرسي", "School legislation", "Législation scolaire"], ["المناهج التعليمية", "Curricula", "Programmes d’enseignement"], ["علوم التربية وعلم النفس", "Education sciences and psychology", "Sciences de l’éducation et psychologie"], ["الإعلام الآلي وتكنولوجيا الإعلام والاتصال", "Computing and ICT", "Informatique et TIC"], ["الشفافية", "Transparency", "Transparence"]], "hours": ["08:00 – 10:30", "11:00 – 13:30"]};
+const SATDATA={"rows": [["2027-01-02", [0, 1, 0, 1]], ["2027-01-09", [2, 3, 3, 2]], ["2027-01-16", [4, 5, 5, 4]], ["2027-01-23", [0, 1, 0, 1]], ["2027-01-30", [2, 3, 3, 2]], ["2027-02-06", [4, 5, 5, 4]], ["2027-02-13", [0, 1, 0, 1]], ["2027-02-20", [2, 3, 3, 2]], ["2027-02-27", [4, 5, 5, 4]], ["2027-03-06", [0, 6, 6, 0]]], "subjects": [["تعليمية المادة وطرق التدريس", "Didactics and teaching methods", "Didactique et méthodes d’enseignement"], ["التقويم البيداغوجي", "Pedagogical assessment", "Évaluation pédagogique"], ["التشريع المدرسي", "School legislation", "Législation scolaire"], ["المناهج التعليمية", "Curricula", "Programmes d’enseignement"], ["علوم التربية وعلم النفس", "Education sciences and psychology", "Sciences de l’éducation et psychologie"], ["الإعلام الآلي وتكنولوجيا الإعلام والاتصال", "Computing and ICT", "Informatique et TIC"], ["الشفافية", "Transparency", "Transparence"]], "hours": ["08:00 – 10:30", "11:00 – 13:30"], "trainers": {"03": [["بن لعيدي جمعة", "حليمي دليلة", "زارب فتحي", "بلوطار أمينة"], ["بن لعيدي جمعة", "حليمي دليلة", "زغداني اسمهان", "بخوش محمد الأمين"], ["روابحية ع الجبار"], ["صمايدية عامر"], ["دلاجي محمد"], ["طار حملاوي"], ["بشقاوي ميلود"]], "04": [["بلهوشات عبد الله", "مصويرم الطاهر", "كلاش منيرة سكينة"], ["جريدي محمد صابر", "مامين ريم"], ["روابحية ع الجبار"], ["صمايدية عامر"], ["دلاجي محمد"], ["طار حملاوي"], ["بشقاوي ميلود"]]}};
 paths.saturdays='M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM7 3V7M17 3V7M3 10H21M9 15L11 17L16 13';
 function satText(english,arabic,french){return ar?arabic:fr()?french:english}
 function satLink(){
@@ -922,7 +929,7 @@ function satLink(){
 }
 function saturdays(id){
  const tr=satText,groups=['03','04'],filter=groups.includes(id)?id:'',shown=filter?[filter]:groups;
- const {rows,subjects,hours}=SATDATA;
+ const {rows,subjects,hours,trainers}=SATDATA;
  const names=[tr('Group 03 · English','الفوج 03 · الإنجليزية','Groupe 03 · Anglais'),tr('Group 04 · French','الفوج 04 · الفرنسية','Groupe 04 · Français')];
  const sub=[tr('Middle & secondary English and secondary Italian · 19 teachers','إنجليزية متوسط وثانوي وإيطالية ثانوي · 19 أستاذًا','Anglais au moyen et au secondaire, italien au secondaire · 19 enseignants'),tr('Middle & secondary French · 14 teachers','فرنسية متوسط وثانوي · 14 أستاذًا','Français au moyen et au secondaire · 14 enseignants')];
  const months=tr(['Jan','Feb','Mar'],['جانفي','فيفري','مارس'],['janv.','févr.','mars']);
@@ -931,10 +938,10 @@ function saturdays(id){
  const groupLabel=g=>'<strong>'+names[groups.indexOf(g)]+'</strong>';
  const panel=g=>'<div class="satGroup g'+g+'">'+groupLabel(g)+'<small>'+sub[groups.indexOf(g)]+'</small><div>'+time(0)+time(1)+'</div></div>';
  const cell=(g,slots)=>'<div class="satSlots g'+g+'">'+groupLabel(g)+[0,1].map(j=>{
- const n=slots[groups.indexOf(g)*2+j];return '<div class="satSubject'+(n===6?' satAmber':'')+'">'+time(j)+'<span>'+subjects[n][ar?0:fr()?2:1]+'</span></div>'
+ const n=slots[groups.indexOf(g)*2+j];return '<div class="satSubject'+(n===6?' satAmber':'')+'">'+time(j)+'<span>'+subjects[n][ar?0:fr()?2:1]+'</span><small class="satTeacher" lang="ar" dir="rtl">'+trainers[g][n].map(name=>'<bdi>'+E(name)+'</bdi>').join(' · ')+'</small></div>'
  }).join('')+'</div>';
  const row=([date,slots])=>'<article class="satLine"><time datetime="'+date+'">'+fmt(date)+'</time>'+shown.map(g=>cell(g,slots)).join('')+'</article>';
- main.innerHTML='<section class="wrap section satPage'+(filter?' satSingle':'')+'"><div class="spread wrapline"><div class="intro"><h1>'+tr('Saturday timetable','برنامج أيام السبت','Programme du samedi')+'</h1><p>'+tr('2 January – 6 March 2027','من 2 جانفي إلى 6 مارس 2027','Du 2 janvier au 6 mars 2027')+' · '+tr('Break','الاستراحة','Pause')+' <bdi dir="ltr">10:30 – 11:00</bdi></p></div><a class="primary" href="Saturdays-2027.pdf" download="Saturdays-2027.pdf">'+ic('down')+tr('Both groups · PDF','تحميل جدول الفوجين PDF','Les deux groupes · PDF')+'</a></div>'+
+ main.innerHTML='<section class="wrap section satPage'+(filter?' satSingle':'')+'"><div class="spread wrapline"><div class="intro"><h1>'+tr('Saturday timetable','برنامج أيام السبت','Programme du samedi')+'</h1><p>'+tr('2 January – 6 March 2027','من 2 جانفي إلى 6 مارس 2027','Du 2 janvier au 6 mars 2027')+' · '+tr('Break','الاستراحة','Pause')+' <bdi dir="ltr">10:30 – 11:00</bdi></p></div><a class="primary" href="Saturdays-2027.pdf?v=2" download="Saturdays-2027.pdf">'+ic('down')+tr('Both groups · PDF','تحميل جدول الفوجين PDF','Les deux groupes · PDF')+'</a></div>'+
  '<div class="satFilters">'+['',...groups].map((g,k)=>'<a href="#saturdays'+(g?'/'+g:'')+'" class="g'+g+'" '+(g===filter?'aria-current="page"':'')+'>'+(k?names[k-1]:tr('Both groups','الفوجان','Les deux groupes'))+'</a>').join('')+'</div>'+
  '<div class="satLine satHead"><div>'+tr('Saturday','السبت','Samedi')+'</div>'+shown.map(panel).join('')+'</div>'+rows.map(row).join('')+'</section>'
 }
