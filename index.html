@@ -361,6 +361,35 @@ html[lang=ar] .unit h3,.sheet [dir=rtl] :is(.answer,h3,legend){letter-spacing:no
 .inkPaper li strong{display:block;margin-block-end:4px}
 @media(max-width:550px){.summaryActions{width:100%}.summaryActions .primary{flex:1 1 auto}.inkPaper li p{font-size:1rem}}
 @media print{.summaryActions{display:none!important}}
+@media(min-width:1111px){nav button{padding:10px 9px;gap:6px}}
+@media(max-width:1230px){.bar{flex-wrap:wrap;gap:8px;padding:12px 0 7px}nav{order:3;width:100%;justify-content:center}nav button{flex:1}}
+@media(max-width:760px){nav{gap:2px}nav button{padding:6px 1px;flex-direction:column;gap:4px;font-size:clamp(.65rem,2.7vw,.78rem);min-width:0;text-align:center;line-height:1.4}}
+.satLink{margin:22px auto 0}.satLink button{width:100%;gap:12px;flex-wrap:wrap;border:1px solid #ab91f657;background:linear-gradient(110deg,#7643d053,#188d873d);padding:15px 19px}.satLink button:hover{background:#6746ba6e}.satLink small{color:#adf4e6}
+.satPage{padding-bottom:45px}.satPage .intro{margin:0}.satPage h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:0}.satPage .intro p{margin:6px 0;color:#d4cce8}.satPage .primary{padding:13px 18px}
+.satFilters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.satFilters a{border:1px solid #fff2;font-size:.92rem}.satPage .g03{--hi:#d5c1ff;--tone:#9563ff;--tint:#492d82}.satPage .g04{--hi:#97f4de;--tone:#32d8b7;--tint:#105453}
+.satFilters a[aria-current],.satFilters a:hover{border-color:var(--tone,#c3b0ff);background:var(--tint,#452f6b);color:#fff}
+.satLine{display:grid;grid-template-columns:96px repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px;text-align:center;line-height:1.48}
+.satSingle .satLine{grid-template-columns:105px 1fr}
+.satHead>div,.satLine time,.satSlots{border-radius:11px;background:#241c40;overflow:hidden}
+.satLine time,.satHead>div:first-child{display:grid;place-content:center;padding:8px;font-weight:750}
+.satGroup{padding:12px 0 0;background:var(--tint)!important;border-top:3px solid var(--tone)}
+.satGroup strong,.satSlots strong{color:var(--hi);font-size:1.13rem}
+.satGroup small{display:block;margin:4px 8px 10px;color:white}
+.satGroup>div,.satSlots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.satGroup bdi{background:#0a031c42;padding:8px 1px;font-weight:700;font-size:.93rem;font-variant-numeric:tabular-nums}
+.satSlots{border-inline-start:3px solid var(--tone);background:linear-gradient(115deg,#1f163adb,#1f163aaf),var(--tint)}
+.satSubject{display:grid;place-items:center;padding:12px 8px;font-size:.94rem;min-height:58px;color:white}
+.satSubject+.satSubject,.satGroup bdi+bdi{border-inline-start:1px solid #fff2}
+.satSubject bdi,.satSlots strong{display:none}
+.satAmber{background:#8450206e;color:#ffda8b;font-weight:800}
+@media(max-width:850px){
+.satLine,.satSingle .satLine{display:block;background:#21163d;padding:10px;margin-bottom:16px;border-radius:16px}
+.satLine time{display:block;padding:2px 2px 7px;text-align:start;font-size:1.11rem;background:none}
+.satSlots{margin-top:6px}.satSlots strong{display:block;grid-column:span 2;font-size:.92rem;padding:6px;background:#0002}
+.satSubject{font-size:.87rem;align-content:start;padding:8px 4px 12px}.satSubject bdi{display:block;margin-bottom:5px;font-size:.82rem;font-weight:700;color:var(--hi)}
+.satHead{display:flex;flex-wrap:wrap;padding:0;background:none}.satHead>div:first-child,.satGroup>div{display:none}.satGroup{flex:1 1 280px;padding:9px 3px 0}.satGroup strong{font-size:1rem}
+.satFilters a{font-size:.8rem;padding:9px 7px;flex:auto}.satFilters{gap:5px;margin:16px 0}
+}
 </style><!-- Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: Noto
 Upstream-Contact: https://github.com/googlei18n/noto-fonts/issues
@@ -593,7 +622,7 @@ function tag(i){return T('Module ','المقياس ')+pad(i+1)}
 function btn(go,label,cls='outline'){return '<button class="'+cls+'" data-go="'+go+'">'+label+'</button>'}
 function buildNav(){
  document.documentElement.lang=langCode;document.documentElement.dir=ar?'rtl':'ltr';
- let tabs=[['home',T('Home','الرئيسية')],['modules',T('Modules','المقاييس')],['calendar',T('Schedule','الرزنامة')],['cohort',T('Cohort','الفوج')]];
+ let tabs=[['home',T('Home','الرئيسية')],['modules',T('Modules','المقاييس')],['calendar',T('Schedule','الرزنامة')],['saturdays',satText('Saturdays','أيام السبت','Samedis')],['cohort',T('Cohort','الفوج')]];
  $('nav').innerHTML=tabs.map(([key,title])=>btn(key,ic(key)+title,(currentView===key||key=='modules'&&currentView=='lesson')?'on':'')).join('');
  $('#brandName').textContent=T('Teachers’ Academy','أكاديمية الأساتذة');
  $('#locale').innerHTML=languageItem(langCode,true);$('#locale').ariaLabel=T('Language','اللغة')+' · '+languages[langCode];$('#search').innerHTML=ic('search');$('#search').ariaLabel=T('Search lessons','بحث في الدروس');$('#search').title=$('#search').ariaLabel;$('#soundToggle').ariaLabel=T('Audio controls','إعدادات الصوت');
@@ -601,11 +630,12 @@ function buildNav(){
 }
 function route(){
  if(modal.open)modal.close();let [view,id,p,tab]=location.hash.slice(1).split('/');
- currentView=['lesson','modules','calendar','cohort'].includes(view)?view:'home';
+ currentView=['lesson','modules','calendar','cohort','saturdays'].includes(view)?view:'home';
  if(currentView==='lesson'&&!lessons[+id])currentView='modules';
  buildNav();document.body.classList.toggle('still',!motion);
  if(currentView==='home'||currentView==='modules')dashboard(currentView==='home');
  if(currentView==='calendar')calendar();
+ if(currentView==='saturdays')saturdays(id);
  if(currentView==='cohort')cohort();
  if(currentView==='lesson'){lessonId=+id;reader(lessonId,lessons[lessonId].pages[+p]?+p:0,tab)}
  window.scrollTo(0,0)
@@ -632,7 +662,7 @@ function card(k,home=false){
  return '<article id="module'+k+'" class="card '+(idx>=3?'symbol':'')+'" style="'+paint(idx)+'"><div class="paint">'+heading+'</div><div class="hours">'+(m[2]==null?T('Separate module in our trainer’s course','مقياس مستقل حسب تقسيم الأستاذ'):m[2]+T(' hours · Coefficient ',' ساعة · المعامل ')+m[3])+'</div>'+grouped(ids)+base.extra.map((f,i)=>f.mod===k?'<div class="unit"><button class="outline wide" data-supp="'+i+'">'+ic('down')+E(f.name)+'</button></div>':'').join('')+(!ids.length&&!base.extra.some(f=>f.mod===k)?'<div class="unit empty">'+(k===3?T('The 20 December session was not held.','لم تنعقد حصة 20 ديسمبر.')+' ':'')+T('Lessons, summaries and exams will appear here.','ستُضاف الدروس والملخصات والامتحانات هنا.')+'</div>':'')+'</article>'
 }
 function dashboard(home){
- let pre=home?gift()+hero():'';
+ let pre=home?gift()+hero()+satLink():'';
  main.innerHTML=pre+'<section class="wrap section"><div class="spread"><h2>'+T(home?'Available modules':'All training modules',home?'المقاييس المتاحة':'جميع مقاييس التكوين')+'</h2>'+btn(home?'modules':'calendar',ic(home?'modules':'calendar')+(home?T('All 8 modules','المقاييس الثمانية'):T('Schedule','الرزنامة')),'text')+'</div>'+
  (home?'':'<p class="muted top">'+T('Seven scheduled modules and a separate Classroom Management section for our group.','سبعة مقاييس في الجدول وقسم مستقل لتسيير القسم حسب تقسيم الأستاذ.')+'</p>')+
  '<div class="grid">'+(home?[1,7,2,4,0,3,5,6].filter(i=>M[i][4].length||base.extra.some(f=>f.mod===i)):M.map((_,k)=>k)).map(k=>card(k,home)).join('')+'</div>'+
@@ -657,7 +687,7 @@ function calendar(){
  ['Summer block','الفترة الصيفية','3–15 Jul 2027','من 3 إلى 15 جويلية 2027','Daily timetable to be confirmed by the centre','في انتظار التوقيت اليومي من المركز']];
  const dayNames=[['Saturday','السبت'],['Sunday','الأحد'],['Monday','الاثنين'],['Tuesday','الثلاثاء'],['Wednesday','الأربعاء'],['Thursday','الخميس']];
  const plans=[[1,2],[4,3],[0,5],[1,2],[4,3],[0,5]];
- main.innerHTML=`<section class="section wrap"><div class="intro"><h1>${T('Training schedule','رزنامة التكوين')}</h1><p>${T('Group 03 · Jabir Ibn Hayyan Secondary School · Souk Ahras','الفوج 03 · ثانوية جابر بن حيان · سوق أهراس')}</p></div>
+ main.innerHTML=satLink()+`<section class="section wrap"><div class="intro"><h1>${T('Training schedule','رزنامة التكوين')}</h1><p>${T('Group 03 · Jabir Ibn Hayyan Secondary School · Souk Ahras','الفوج 03 · ثانوية جابر بن حيان · سوق أهراس')}</p></div>
  <div class="panel"><h2>${T('19–24 December 2026','من 19 إلى 24 ديسمبر 2026')}</h2><table class="people schedule"><thead><tr><th>${T('Date','التاريخ')}</th><th><bdi dir="ltr">08:00 – 10:30</bdi></th><th><bdi dir="ltr">11:00 – 13:30</bdi></th></tr></thead><tbody>${plans.map((pair,i)=>'<tr><td>'+T(...dayNames[i])+' '+(19+i)+'</td>'+pair.map((k,j)=>'<td>'+mt(k)+(i===1?'<small class="'+(j?'warn':'held')+'">'+(j?T('Not held','لم تنعقد'):T('Held','انعقدت'))+'</small>':'')+'</td>').join('')+'</tr>').join('')}</tbody></table>
  <p class="notice">${T('The centre timetable above starts the second session at 11:00. The 20 December attendance sheet lists 10:30–13:00. Confirm the second slot with the centre.','اعتمدنا توقيت جدول المركز أعلاه. تذكر ورقة حضور 20 ديسمبر توقيتاً مختلفاً للحصة الثانية من 10:30 إلى 13:00. يُرجى تأكيد توقيتها مع المركز.')}</p></div>
  <div class="panel"><h2>${T('Training roadmap','خريطة التكوين النظري')}</h2><p class="muted top">${T('Planning guide based on published reports. Individual Saturdays are calendar dates within those periods. Local notices take priority, especially on holidays.','خريطة استرشادية حسب الرزنامة المنشورة في الصحافة. استُخرجت تواريخ السبت من الفترات المعلنة. يُعتمد إعلان المركز عند أي تغيير، خاصة في الأعياد.')}</p>
@@ -868,7 +898,7 @@ function articleParts(items){
  return items.map(([title,text])=>'<section class="revision"><h3>'+E(title)+'</h3>'+(Array.isArray(text)?'<ol>'+text.map(x=>'<li>'+E(x)+'</li>').join('')+'</ol>':'<p>'+E(text)+'</p>')+'</section>').join('')
 }
 function cinema(){
- if($('#cinema'))return;
+ if($('#cinema')||currentView==='saturdays')return;
  voice.pause();music.pause();let win=document.createElement('dialog');win.id='cinema';win.ariaLabel=T('Academy introduction','مقدمة الأكاديمية');
  win.innerHTML='<div class="film">'+gift()+'<video autoplay muted playsinline controls preload="auto" aria-label="'+T('Academy introduction','مقدمة الأكاديمية')+'"></video><div class="spread"><span>'+T('Academy introduction · 14 s','مقدّمة الأكاديمية · 14 ثانية')+'</span><button class="primary" autofocus>'+T('Skip intro','تخطّي المقدمة')+'</button></div></div>';
  document.body.append(win);const v=win.querySelector('video'),skip=win.querySelector('button');
@@ -884,6 +914,30 @@ function winter(){
 }
 paths.film='M2 11L22 3L18 21L11 15L22 3L7 13Z';
 qs.push(...base.freshQuizzes);
+const SATDATA={"rows": [["2027-01-02", [0, 1, 0, 1]], ["2027-01-09", [2, 3, 3, 2]], ["2027-01-16", [4, 5, 5, 4]], ["2027-01-23", [0, 1, 0, 1]], ["2027-01-30", [2, 3, 3, 2]], ["2027-02-06", [4, 5, 5, 4]], ["2027-02-13", [0, 1, 0, 1]], ["2027-02-20", [2, 3, 3, 2]], ["2027-02-27", [4, 5, 5, 4]], ["2027-03-06", [0, 6, 6, 0]]], "subjects": [["تعليمية المادة وطرق التدريس", "Didactics and teaching methods", "Didactique et méthodes d’enseignement"], ["التقويم البيداغوجي", "Pedagogical assessment", "Évaluation pédagogique"], ["التشريع المدرسي", "School legislation", "Législation scolaire"], ["المناهج التعليمية", "Curricula", "Programmes d’enseignement"], ["علوم التربية وعلم النفس", "Education sciences and psychology", "Sciences de l’éducation et psychologie"], ["الإعلام الآلي وتكنولوجيا الإعلام والاتصال", "Computing and ICT", "Informatique et TIC"], ["الشفافية", "Transparency", "Transparence"]], "hours": ["08:00 – 10:30", "11:00 – 13:30"]};
+paths.saturdays='M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM7 3V7M17 3V7M3 10H21M9 15L11 17L16 13';
+function satText(english,arabic,french){return ar?arabic:fr()?french:english}
+function satLink(){
+ return '<div class="wrap satLink"><button data-go="saturdays">'+ic('saturdays')+'<span>'+satText('Saturday timetable','برنامج أيام السبت','Programme du samedi')+'</span><small>'+satText('Groups 03 & 04','الفوجان 03 و04','Groupes 03 et 04')+' · 2027</small></button></div>'
+}
+function saturdays(id){
+ const tr=satText,groups=['03','04'],filter=groups.includes(id)?id:'',shown=filter?[filter]:groups;
+ const {rows,subjects,hours}=SATDATA;
+ const names=[tr('Group 03 · English','الفوج 03 · الإنجليزية','Groupe 03 · Anglais'),tr('Group 04 · French','الفوج 04 · الفرنسية','Groupe 04 · Français')];
+ const sub=[tr('Middle & secondary English and secondary Italian · 19 teachers','إنجليزية متوسط وثانوي وإيطالية ثانوي · 19 أستاذًا','Anglais au moyen et au secondaire, italien au secondaire · 19 enseignants'),tr('Middle & secondary French · 14 teachers','فرنسية متوسط وثانوي · 14 أستاذًا','Français au moyen et au secondaire · 14 enseignants')];
+ const months=tr(['Jan','Feb','Mar'],['جانفي','فيفري','مارس'],['janv.','févr.','mars']);
+ const fmt=iso=>iso.slice(-2)+' '+months[+iso.slice(5,7)-1];
+ const time=j=>'<bdi dir="ltr">'+hours[j]+'</bdi>';
+ const groupLabel=g=>'<strong>'+names[groups.indexOf(g)]+'</strong>';
+ const panel=g=>'<div class="satGroup g'+g+'">'+groupLabel(g)+'<small>'+sub[groups.indexOf(g)]+'</small><div>'+time(0)+time(1)+'</div></div>';
+ const cell=(g,slots)=>'<div class="satSlots g'+g+'">'+groupLabel(g)+[0,1].map(j=>{
+ const n=slots[groups.indexOf(g)*2+j];return '<div class="satSubject'+(n===6?' satAmber':'')+'">'+time(j)+'<span>'+subjects[n][ar?0:fr()?2:1]+'</span></div>'
+ }).join('')+'</div>';
+ const row=([date,slots])=>'<article class="satLine"><time datetime="'+date+'">'+fmt(date)+'</time>'+shown.map(g=>cell(g,slots)).join('')+'</article>';
+ main.innerHTML='<section class="wrap section satPage'+(filter?' satSingle':'')+'"><div class="spread wrapline"><div class="intro"><h1>'+tr('Saturday timetable','برنامج أيام السبت','Programme du samedi')+'</h1><p>'+tr('2 January – 6 March 2027','من 2 جانفي إلى 6 مارس 2027','Du 2 janvier au 6 mars 2027')+' · '+tr('Break','الاستراحة','Pause')+' <bdi dir="ltr">10:30 – 11:00</bdi></p></div><a class="primary" href="Saturdays-2027.pdf" download="Saturdays-2027.pdf">'+ic('down')+tr('Both groups · PDF','تحميل جدول الفوجين PDF','Les deux groupes · PDF')+'</a></div>'+
+ '<div class="satFilters">'+['',...groups].map((g,k)=>'<a href="#saturdays'+(g?'/'+g:'')+'" class="g'+g+'" '+(g===filter?'aria-current="page"':'')+'>'+(k?names[k-1]:tr('Both groups','الفوجان','Les deux groupes'))+'</a>').join('')+'</div>'+
+ '<div class="satLine satHead"><div>'+tr('Saturday','السبت','Samedi')+'</div>'+shown.map(panel).join('')+'</div>'+rows.map(row).join('')+'</section>'
+}
 startSpeech();route();winter();cinema()
 
 </script></body></html>
